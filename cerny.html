@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Černý conjecture · Riccardo Venturi</title>
+<meta name="description" content="An animated introduction to synchronizing automata and the Černý conjecture, the state of the art, and the algebraic approach of Rodaro and Venturi.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html">riccardo<span>.</span>venturi</a>
+  <nav class="main">
+    <a href="index.html">home</a>
+    <a href="papers.html">papers</a>
+    <a href="cerny.html" class="active">černý</a>
+    <a href="talks.html">talks</a>
+    <a href="cv.html">cv</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <div class="page-title">
+    <h1>The Černý conjecture</h1>
+    <p>One of the oldest open problems in automata theory, with a picture you can play with.</p>
+  </div>
+
+  <section>
+    <h2>synchronizing automata</h2>
+    <p>A <strong>deterministic finite automaton</strong> $\mathcal{A}=(Q,\Sigma,\delta)$ is a finite set of states $Q$, an alphabet $\Sigma$, and for every letter $a\in\Sigma$ a map $q\mapsto q\cdot a$ from $Q$ to itself. Words act letter by letter, so for a set of states $S$ we write $S\cdot w$ for the set of states reached from $S$ by reading $w$.</p>
+    <p>Imagine you have lost track of the state the automaton is in. A word $w$ is a <strong>reset word</strong> if it brings every state to the same place:</p>
+    $$|Q\cdot w| = 1.$$
+    <p>An automaton with a reset word is called <strong>synchronizing</strong>. Whether a given automaton is synchronizing can be decided in polynomial time. The hard question is how long the shortest reset word can be: this length is the <strong>reset threshold</strong> $\operatorname{rt}(\mathcal{A})$.</p>
+    <div class="callout gold conj">
+      <span class="lbl">Conjecture (Černý, 1964)</span>
+      Every synchronizing automaton with $n$ states has a reset word of length at most $(n-1)^2$.
+    </div>
+    <p>The bound cannot be improved: Černý himself found, for every $n$, an automaton $\mathcal{C}_n$ that needs exactly $(n-1)^2$ letters. Here it is.</p>
+  </section>
+
+  <section>
+    <h2>play with $\mathcal{C}_n$</h2>
+    <p>The states are $0,1,\dots,n-1$. The letter $a$ rotates them, $i\mapsto i+1 \pmod n$. The letter $b$ fixes every state except $n-1$, which it sends to $0$. Each coloured token starts on a different state; highlighted states are those still occupied. Every time $b$ is read with tokens on both $n-1$ and $0$, two tokens merge.</p>
+
+    <div class="player">
+      <div class="player-grid">
+        <svg id="cerny" role="img" aria-label="Interactive Černý automaton"></svg>
+        <div class="panel">
+          <div class="row">occupied states<div class="big" id="p-size">4</div></div>
+          <div class="row">letters read<div class="big" id="p-len">0</div></div>
+          <div class="row">shortest reset word<div class="word" id="p-word"></div></div>
+          <div class="row">$(n-1)^2$ = <span id="p-bound" style="color:#fff">9</span></div>
+        </div>
+      </div>
+      <div class="controls">
+        <button class="ctl primary" id="b-play">▶ play reset word</button>
+        <button class="ctl" id="b-reset">reset</button>
+        <span style="width:10px"></span>
+        <span class="panel">apply</span>
+        <button class="ctl letter" id="b-a">a</button>
+        <button class="ctl letter" id="b-b">b</button>
+        <span style="width:10px"></span>
+        <label class="panel" for="n-sel">n =</label>
+        <select class="ctl" id="n-sel">
+          <option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option>
+        </select>
+      </div>
+      <div class="hint" id="p-hint">Try to synchronize $\mathcal{C}_4$ by hand with fewer than 9 letters. You can't.</div>
+    </div>
+
+    <p>The shortest reset word is $(ba^{n-1})^{n-2}b$. Reading it, the block $ba^{n-1}$ merges two tokens with $b$ and then rotates the survivors so that the next $b$ can merge two more. Each merge costs $n$ letters, $n-2$ blocks are needed, and a final $b$ closes the gap: $n(n-2)+1=(n-1)^2$.</p>
+  </section>
+
+  <section>
+    <h2>state of the art</h2>
+    <p>After sixty years the conjecture is still open. The gap between what is conjectured (quadratic) and what is proved in general (cubic) is the heart of the problem.</p>
+
+    <h3>General upper bounds</h3>
+    <div class="timeline">
+      <div class="ev"><div class="yr">1964</div>Černý gives the series $\mathcal{C}_n$ with $\operatorname{rt}(\mathcal{C}_n)=(n-1)^2$ and the exponential bound $2^n-n-1$.</div>
+      <div class="ev"><div class="yr">1966–1987</div>A sequence of cubic bounds, starting with Starke (1966) and including Kljachko, Rystsov and Spivak (1987).</div>
+      <div class="ev"><div class="yr">1982–83</div>Frankl and Pin: $\operatorname{rt}(\mathcal{A})\le \frac{n^3-n}{6}$. This stood for about 35 years.</div>
+      <div class="ev"><div class="yr">2018</div>Szykuła lowers the leading constant from $1/6\approx 0.1667$ to about $0.1664$, using avoiding words.</div>
+      <div class="ev"><div class="yr">2019</div>Shitov refines the argument: $\operatorname{rt}(\mathcal{A})\le 0.1654\,n^3+o(n^3)$, the best general bound known.</div>
+      <div class="ev ours"><div class="yr">2026</div>Rodaro–Venturi: for strongly connected simple automata in which every non-reset word has rank at least three, $\operatorname{rt}(\mathcal{A})\le \frac{n(n-1)^2}{12}$, below the general bound. See below.</div>
+    </div>
+
+    <h3>Classes where the conjecture is known</h3>
+    <table class="classes">
+      <tr><th>class</th><th>result</th></tr>
+      <tr><td>Circular automata (a letter acts as a cyclic permutation)</td><td>Černý bound holds (Dubuc, 1998)</td></tr>
+      <tr><td>Eulerian automata</td><td>$n^2-3n+3$ (Kari, 2003)</td></tr>
+      <tr><td>Aperiodic automata</td><td>$\frac{n(n-1)}{2}$ (Trahtman, 2007)</td></tr>
+      <tr><td>One-cluster automata</td><td>quadratic bounds (Béal, Berlinkov, Perrin, 2011, and later work)</td></tr>
+      <tr><td>Automata containing a transitive permutation group</td><td>quadratic bound (Zhu, 2024)</td></tr>
+      <tr><td>All binary automata with $\le 12$ states, ternary with $\le 8$</td><td>checked by computer (Kisielewicz, Kowalski, Szykuła)</td></tr>
+    </table>
+    <p>An algebraic thread runs through much of this work: Steinberg and others used representation theory of the transition monoid, and Almeida and Rodaro studied semisimple automata through Wedderburn–Artin theory. Our work develops this algebraic approach.</p>
+  </section>
+
+  <section>
+    <h2>our approach: divide and conquer</h2>
+    <p>With Emanuele Rodaro I study the conjecture through the <strong>algebraic structure of the automaton</strong>: its lattice of congruences, its transition monoid $M(\mathcal{A})$, and the representations of $M(\mathcal{A})$. The guiding question is how much of the problem survives when we pass to quotients and to simpler pieces.</p>
+
+    <h3>1 · The hereditariness problem</h3>
+    <p>A congruence $\sigma$ on $\mathcal{A}$ is an equivalence on states that is compatible with every letter, so it defines a quotient automaton $\mathcal{A}/\sigma$. The <strong>lifting problem</strong> asks: if $\mathcal{A}/\sigma$ satisfies the Černý conjecture, does $\mathcal{A}$?</p>
+    <p>We do not answer this in full, but we show that it is enough to understand three classes:</p>
+    <div class="reduction">
+      <div class="box">all synchronizing automata</div>
+      <div class="arrow">⟶ reduce to ⟶</div>
+      <div class="three">
+        <div class="box g">simple</div>
+        <div class="box g">quasi-simple</div>
+        <div class="box g">radical</div>
+      </div>
+    </div>
+    <p>Simple automata are those whose only congruences are the trivial ones. The reduction comes from a Galois connection between lattices attached to the automaton and to its transition monoid, and from treating the semisimple and non-semisimple cases separately, by induction.</p>
+    <div class="result"><span class="src">E. Rodaro, R. Venturi · European Journal of Combinatorics 136 (2026) · <a href="https://doi.org/10.1016/j.ejc.2026.104388">doi</a> · <a href="https://arxiv.org/abs/2509.17992">arXiv:2509.17992</a></span></div>
+
+    <h3>2 · What a minimal counterexample must look like</h3>
+    <p>Building on the reduction, we study a smallest possible counterexample. Such an automaton is simple, quasi-simple or radical, and its transition monoid, taken modulo reset words (modulo its radical in the radical case), has a distinguished 0-minimal ideal which is a completely 0-simple semigroup. From this structure we get:</p>
+    <ul class="clean interests">
+      <li>for strongly connected simple and quasi-simple automata, whenever the group attached to this ideal fixes a point (in particular when it is trivial), the Černý bound holds with no minimality assumption; this also recovers the aperiodic case;</li>
+      <li>for strongly connected simple automata in which every non-reset word has rank at least three, $\operatorname{rt}(\mathcal{A})\le \frac{n(n-1)^2}{12}$;</li>
+      <li>above the coefficient $1/8$, the cubic problem for all synchronizing automata reduces to a specific class of simple automata.</li>
+    </ul>
+    <div class="result"><span class="src">E. Rodaro, R. Venturi · preprint (2026) · <a href="https://arxiv.org/abs/2612.02285">arXiv:2612.02285</a></span></div>
+
+    <h3>3 · Simplicity in circular automata</h3>
+    <p>Since simple automata are where the difficulty concentrates, it is natural to ask which automata are simple. I study this for circular automata, the class containing $\mathcal{C}_n$. Weakly contracting automata turn out to be simple, so in particular every Černý automaton $\mathcal{C}_n$ is simple: the extremal examples live exactly in the class the reduction points to. The paper also gives an infinite family of automata that are simple but not irreducible, answering a question raised in the hereditariness paper.</p>
+    <div class="result"><span class="src">R. Venturi · Semigroup Forum (2026) · <a href="https://doi.org/10.1007/s00233-026-10664-0">doi</a> · <a href="https://arxiv.org/abs/2511.16611">arXiv:2511.16611</a></span></div>
+
+    <h3>Ongoing</h3>
+    <p>Current work looks at the synchronized algebras of simple and quasi-simple automata, the algebraic objects that control how fast these automata can be reset.</p>
+  </section>
+
+  <section>
+    <h2>further reading</h2>
+    <ul class="clean interests">
+      <li>M. V. Volkov, <em>Synchronizing automata and the Černý conjecture</em>, LATA 2008: the standard survey.</li>
+      <li>J. Kari, M. V. Volkov, <em>Černý's conjecture and the road colouring problem</em>, Handbook of Automata Theory (2021).</li>
+      <li>B. Steinberg, <em>Černý's conjecture and group representation theory</em>, J. Algebraic Combin. 31 (2010).</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <span>© 2026 Riccardo Venturi</span>
+  <span>animation: Černý automaton $\mathcal{C}_n$</span>
+</div></footer>
+
+<script src="assets/cerny.js"></script>
+<script>
+  const $ = id => document.getElementById(id);
+  let player;
+  function update(p) {
+    $('p-size').textContent = p.occupied().length;
+    $('p-len').textContent = p.history.length;
+    const w = cernyResetWord(p.n), h = p.history;
+    const followsWord = w.startsWith(h);
+    $('p-word').innerHTML = [...w].map((c, i) => {
+      let cls = '';
+      if (followsWord && i < h.length) cls = 'done';
+      if (followsWord && i === h.length && p.playing) cls = 'cur';
+      return `<span class="${cls}">${c}</span>`;
+    }).join('');
+    $('p-bound').textContent = (p.n - 1) ** 2;
+    $('b-play').textContent = p.playing ? '❚❚ pause' : '▶ play reset word';
+    if (p.occupied().length === 1) {
+      $('p-hint').textContent = `Synchronized in ${h.length} letters: every token is on state ${p.occupied()[0]}.`;
+    } else if (!p.playing && h.length === 0) {
+      $('p-hint').textContent = `Try to synchronize C${p.n} by hand with fewer than ${(p.n - 1) ** 2} letters. You can't.`;
+    }
+  }
+  player = new CernyPlayer($('cerny'), { n: 4, onUpdate: update });
+  $('b-play').onclick = () => (player.playing ? player.stop() : player.play());
+  $('b-reset').onclick = () => player.reset();
+  $('b-a').onclick = () => { if (!player.playing) player.apply('a'); };
+  $('b-b').onclick = () => { if (!player.playing) player.apply('b'); };
+  $('n-sel').onchange = e => { player.stop(); player.build(+e.target.value); };
+  document.addEventListener('keydown', e => {
+    if (e.target.tagName === 'SELECT') return;
+    if (e.key === 'a' || e.key === 'b') { if (!player.playing) player.apply(e.key); }
+  });
+</script>
+</body>
+</html>
