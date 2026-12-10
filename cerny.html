@@ -80,31 +80,6 @@
     <h2>our programme: divide and conquer</h2>
     <p class="big-lead">Most attacks on the conjecture try to bound reset words directly. With Emanuele we take the opposite route: we ask <strong>which automata really matter</strong>, and cut the problem down along the algebraic structure of the automaton, its congruences and its transition monoid $M(\mathcal{A})$, until only a few rigid pieces are left.</p>
 
-    <div class="roadmap">
-      <div class="rm-step reveal">
-        <div class="rm-node">all synchronizing automata</div>
-      </div>
-      <div class="rm-edge reveal"><span>congruences ⟷ ideals<br><small>a Galois connection · EJC 2026</small></span></div>
-      <div class="rm-step reveal">
-        <div class="rm-row">
-          <div class="rm-node gold">simple</div>
-          <div class="rm-node gold">quasi-simple</div>
-          <div class="rm-node gold">radical</div>
-        </div>
-        <div class="rm-note">it is enough to prove the conjecture here</div>
-      </div>
-      <div class="rm-edge reveal"><span>a smallest counterexample<br><small>arXiv 2026</small></span></div>
-      <div class="rm-step reveal">
-        <div class="rm-node">$M(\mathcal{A})$ modulo reset words has a distinguished<br>completely 0-simple 0-minimal ideal, with structure group $G$</div>
-      </div>
-      <div class="rm-edge reveal"><span>two consequences</span></div>
-      <div class="rm-step reveal">
-        <div class="rm-row two">
-          <div class="rm-node gold">$G$ fixes a point<br><small>⟹ Černý bound holds</small></div>
-          <div class="rm-node gold">cubic bounds above $1/8$<br><small>⟹ only $E_2$ matters</small></div>
-        </div>
-      </div>
-    </div>
 
     <h3>Step 1 · The hereditariness problem</h3>
     <p>A <strong>congruence</strong> $\sigma$ on $\mathcal{A}$ is an equivalence relation on the states compatible with every letter; collapsing its classes gives a smaller automaton $\mathcal{A}/\sigma$. If the quotient is synchronized quickly, is the original one too? This <strong>lifting problem</strong> looks innocent, but the naive argument (Pin–Frankl style counting on top of the quotient) only works for some congruences.</p>
@@ -175,10 +150,6 @@
 </div></footer>
 
 <script src="assets/cerny.js"></script>
-<script>
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.2 });
-  document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 7) * 90 + 'ms'; io.observe(el); });
-</script>
 <script>
   const $ = id => document.getElementById(id);
   let player;
