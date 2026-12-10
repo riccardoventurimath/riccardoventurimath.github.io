@@ -32,7 +32,11 @@
 
   <section>
     <h2>synchronizing automata</h2>
-    <p>A <strong>deterministic finite automaton</strong> $\mathcal{A}=(Q,\Sigma,\delta)$ is a finite set of states $Q$, an alphabet $\Sigma$, and for every letter $a\in\Sigma$ a map $q\mapsto q\cdot a$ from $Q$ to itself. Words act letter by letter, so for a set of states $S$ we write $S\cdot w$ for the set of states reached from $S$ by reading $w$.</p>
+    <p>A <strong>deterministic finite automaton</strong> (DFA) is a triple $\mathcal{A}=(Q,\Sigma,\delta)$, where $Q$ is a finite set of <strong>states</strong>, $\Sigma$ is a finite <strong>alphabet</strong>, and
+    $$\delta\colon Q\times\Sigma\to Q$$
+    is the <strong>transition function</strong>: $\delta(q,a)$ is the state reached from $q$ by reading the letter $a$. We write it as a right action,
+    $$q\cdot a := \delta(q,a),$$
+    so that each letter $a\in\Sigma$ gives a map $Q\to Q$, $q\mapsto q\cdot a$. Words act letter by letter: for $w=a_1a_2\cdots a_k$ we set $q\cdot w=(\cdots((q\cdot a_1)\cdot a_2)\cdots)\cdot a_k$, and for a set of states $S\subseteq Q$ we write $S\cdot w=\{q\cdot w : q\in S\}$. The maps $q\mapsto q\cdot w$, for all words $w$, form the <strong>transition monoid</strong> $M(\mathcal{A})$.</p>
     <p>Imagine you have lost track of the state the automaton is in. A word $w$ is a <strong>reset word</strong> if it brings every state to the same place:</p>
     $$|Q\cdot w| = 1.$$
     <p>An automaton with a reset word is called <strong>synchronizing</strong>. Whether a given automaton is synchronizing can be decided in polynomial time. The hard question is how long the shortest reset word can be: this length is the <strong>reset threshold</strong> $\operatorname{rt}(\mathcal{A})$.</p>
