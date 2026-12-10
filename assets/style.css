@@ -81,10 +81,10 @@ ul.interests li::before { content: '→'; position: absolute; left: 0; color: va
 .contacts div { display: flex; gap: 10px; }
 .contacts .k { font-family: var(--mono); color: var(--dim); font-size: 13px; width: 64px; flex-shrink: 0; padding-top: 2px; }
 
-.about-grid { display: grid; grid-template-columns: 180px 1fr; gap: 28px; align-items: start; }
+.about-grid { display: grid; grid-template-columns: 260px 1fr; gap: 28px; align-items: start; }
 .about-grid p:first-child { margin-top: 0; }
-.portrait { width: 180px; height: 180px; object-fit: cover; border-radius: 50%; border: 1px solid rgba(224,180,76,.5); }
-@media (max-width: 720px) { .about-grid { grid-template-columns: 1fr; } .portrait { width: 140px; height: 140px; } }
+.portrait { width: 260px; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 12px; border: 1px solid rgba(224,180,76,.45); display: block; }
+@media (max-width: 720px) { .about-grid { grid-template-columns: 1fr; } .portrait { width: 100%; max-width: 340px; } }
 
 .quote { margin: 0; padding: 4px 0 4px 22px; border-left: 2px solid var(--gold); }
 .quote p { margin: 0; font-family: var(--serif); font-style: italic; font-size: 20px; color: #fff; }
