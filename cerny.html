@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Černý conjecture · Riccardo Venturi</title>
-<meta name="description" content="An animated introduction to synchronizing automata and the Černý conjecture, the state of the art, and the algebraic approach of Rodaro and Venturi.">
+<meta name="description" content="An animated introduction to synchronizing automata and the Černý conjecture, the state of the art, and the algebraic programme of Rodaro and Venturi.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
@@ -18,7 +18,7 @@
   <nav class="main">
     <a href="index.html">home</a>
     <a href="papers.html">papers</a>
-    <a href="cerny.html" class="active">černý</a>
+    <a href="cerny.html" class="active">Černý</a>
     <a href="talks.html">talks</a>
     <a href="cv.html">cv</a>
   </nav>
@@ -77,8 +77,64 @@
   </section>
 
   <section>
+    <h2>our programme: divide and conquer</h2>
+    <p class="big-lead">Most attacks on the conjecture try to bound reset words directly. With Emanuele we take the opposite route: we ask <strong>which automata really matter</strong>, and cut the problem down along the algebraic structure of the automaton, its congruences and its transition monoid $M(\mathcal{A})$, until only a few rigid pieces are left.</p>
+
+    <div class="roadmap">
+      <div class="rm-step reveal">
+        <div class="rm-node">all synchronizing automata</div>
+      </div>
+      <div class="rm-edge reveal"><span>congruences ⟷ ideals<br><small>a Galois connection · EJC 2026</small></span></div>
+      <div class="rm-step reveal">
+        <div class="rm-row">
+          <div class="rm-node gold">simple</div>
+          <div class="rm-node gold">quasi-simple</div>
+          <div class="rm-node gold">radical</div>
+        </div>
+        <div class="rm-note">it is enough to prove the conjecture here</div>
+      </div>
+      <div class="rm-edge reveal"><span>a smallest counterexample<br><small>arXiv 2026</small></span></div>
+      <div class="rm-step reveal">
+        <div class="rm-node">$M(\mathcal{A})$ modulo reset words has a distinguished<br>completely 0-simple 0-minimal ideal, with structure group $G$</div>
+      </div>
+      <div class="rm-edge reveal"><span>two consequences</span></div>
+      <div class="rm-step reveal">
+        <div class="rm-row two">
+          <div class="rm-node gold">$G$ fixes a point<br><small>⟹ Černý bound holds</small></div>
+          <div class="rm-node gold">cubic bounds above $1/8$<br><small>⟹ only $E_2$ matters</small></div>
+        </div>
+      </div>
+    </div>
+
+    <h3>Step 1 · The hereditariness problem</h3>
+    <p>A <strong>congruence</strong> $\sigma$ on $\mathcal{A}$ is an equivalence relation on the states compatible with every letter; collapsing its classes gives a smaller automaton $\mathcal{A}/\sigma$. If the quotient is synchronized quickly, is the original one too? This <strong>lifting problem</strong> looks innocent, but the naive argument (Pin–Frankl style counting on top of the quotient) only works for some congruences.</p>
+    <p>Our key tool is a <strong>Galois connection</strong> between the lattice of congruences of $\mathcal{A}$ and the poset of ideals of a monoid attached to it. Reading congruences through ideals, and separating the semisimple from the non-semisimple case, we prove by induction that the whole conjecture follows from three classes:</p>
+    <ul class="clean interests">
+      <li><strong>simple</strong> automata, with no congruences other than the trivial ones;</li>
+      <li><strong>quasi-simple</strong> automata, whose algebra has a single relevant simple block;</li>
+      <li><strong>radical</strong> automata, where the nilpotent part of the transition monoid carries the difficulty.</li>
+    </ul>
+    <div class="result"><span class="src">E. Rodaro, R. Venturi · The hereditariness problem for the Černý conjecture · European Journal of Combinatorics 136 (2026) · <a href="https://doi.org/10.1016/j.ejc.2026.104388">doi</a> · <a href="https://arxiv.org/abs/2509.17992">arXiv:2509.17992</a></span></div>
+
+    <h3>Step 2 · Anatomy of a minimal counterexample</h3>
+    <p>Suppose the conjecture fails, and take a counterexample with as few states as possible. By Step 1 it is simple, quasi-simple or radical. We show that it is far from arbitrary: its transition monoid, taken modulo reset words (modulo its radical in the radical case), contains a <strong>distinguished 0-minimal ideal which is completely 0-simple</strong>. Rees' theorem then describes this ideal by a matrix over a group $G$, and the whole question is pushed onto $G$ and its action on the states.</p>
+    <ul class="clean interests">
+      <li>For strongly connected simple and quasi-simple automata, <strong>whenever $G$ fixes a point</strong> (in particular when $G$ is trivial) the Černý bound holds, with no minimality assumption. This recovers the aperiodic case.</li>
+      <li>For the cubic problem, <strong>one class is enough</strong>: to lower the leading constant of the general bound anywhere above $1/8$, it suffices to do it for $E_2$, a specific class of simple automata of former rank two. A single, concrete family now carries the weight of all synchronizing automata.</li>
+    </ul>
+    <div class="result"><span class="src">E. Rodaro, R. Venturi · On the structure of possible minimal counterexamples to the Černý conjecture · preprint (2026) · <a href="https://arxiv.org/abs/2612.02285">arXiv:2612.02285</a></span></div>
+
+    <h3>Step 3 · Where do the extremal automata live?</h3>
+    <p>If simple automata are where the difficulty concentrates, the extremal examples should be there too. For circular automata, the family that contains $\mathcal{C}_n$, I characterize simplicity: weakly contracting automata are simple, so <strong>every Černý automaton $\mathcal{C}_n$ is simple</strong>. The automaton you played with above sits exactly in the class the reduction points to. The paper also gives an infinite family of automata that are simple but not irreducible, settling a question left open in Step 1.</p>
+    <div class="result"><span class="src">R. Venturi · Simplicity and irreducibility in circular automata · Semigroup Forum (2026) · <a href="https://doi.org/10.1007/s00233-026-10664-0">doi</a> · <a href="https://arxiv.org/abs/2511.16611">arXiv:2511.16611</a></span></div>
+
+    <h3>What we are doing now</h3>
+    <p>With Emanuele I am studying the <strong>synchronized algebras</strong> of simple and quasi-simple automata: the algebraic objects that, after the reduction, control how fast these automata can be reset. The goal is to turn the structural picture of Step 2 into bounds.</p>
+  </section>
+
+  <section>
     <h2>state of the art</h2>
-    <p>After sixty years the conjecture is still open. The gap between what is conjectured (quadratic) and what is proved in general (cubic) is the heart of the problem.</p>
+    <p>After sixty years the conjecture is still open. What is conjectured is quadratic; what is proved in general is cubic.</p>
 
     <h3>General upper bounds</h3>
     <div class="timeline">
@@ -87,7 +143,7 @@
       <div class="ev"><div class="yr">1982–83</div>Frankl and Pin: $\operatorname{rt}(\mathcal{A})\le \frac{n^3-n}{6}$. This stood for about 35 years.</div>
       <div class="ev"><div class="yr">2018</div>Szykuła lowers the leading constant from $1/6\approx 0.1667$ to about $0.1664$, using avoiding words.</div>
       <div class="ev"><div class="yr">2019</div>Shitov refines the argument: $\operatorname{rt}(\mathcal{A})\le 0.1654\,n^3+o(n^3)$, the best general bound known.</div>
-      <div class="ev ours"><div class="yr">2026</div>Rodaro–Venturi: for strongly connected simple automata in which every non-reset word has rank at least three, $\operatorname{rt}(\mathcal{A})\le \frac{n(n-1)^2}{12}$, below the general bound. See below.</div>
+      <div class="ev ours"><div class="yr">2025–26</div>Emanuele and I reduce the conjecture to simple, quasi-simple and radical automata, and show that improving the cubic bound above $1/8$ only requires handling the single class $E_2$.</div>
     </div>
 
     <h3>Classes where the conjecture is known</h3>
@@ -100,43 +156,7 @@
       <tr><td>Automata containing a transitive permutation group</td><td>quadratic bound (Zhu, 2024)</td></tr>
       <tr><td>All binary automata with $\le 12$ states, ternary with $\le 8$</td><td>checked by computer (Kisielewicz, Kowalski, Szykuła)</td></tr>
     </table>
-    <p>An algebraic thread runs through much of this work: Steinberg and others used representation theory of the transition monoid, and Almeida and Rodaro studied semisimple automata through Wedderburn–Artin theory. Our work develops this algebraic approach.</p>
-  </section>
-
-  <section>
-    <h2>our approach: divide and conquer</h2>
-    <p>With Emanuele Rodaro I study the conjecture through the <strong>algebraic structure of the automaton</strong>: its lattice of congruences, its transition monoid $M(\mathcal{A})$, and the representations of $M(\mathcal{A})$. The guiding question is how much of the problem survives when we pass to quotients and to simpler pieces.</p>
-
-    <h3>1 · The hereditariness problem</h3>
-    <p>A congruence $\sigma$ on $\mathcal{A}$ is an equivalence on states that is compatible with every letter, so it defines a quotient automaton $\mathcal{A}/\sigma$. The <strong>lifting problem</strong> asks: if $\mathcal{A}/\sigma$ satisfies the Černý conjecture, does $\mathcal{A}$?</p>
-    <p>We do not answer this in full, but we show that it is enough to understand three classes:</p>
-    <div class="reduction">
-      <div class="box">all synchronizing automata</div>
-      <div class="arrow">⟶ reduce to ⟶</div>
-      <div class="three">
-        <div class="box g">simple</div>
-        <div class="box g">quasi-simple</div>
-        <div class="box g">radical</div>
-      </div>
-    </div>
-    <p>Simple automata are those whose only congruences are the trivial ones. The reduction comes from a Galois connection between lattices attached to the automaton and to its transition monoid, and from treating the semisimple and non-semisimple cases separately, by induction.</p>
-    <div class="result"><span class="src">E. Rodaro, R. Venturi · European Journal of Combinatorics 136 (2026) · <a href="https://doi.org/10.1016/j.ejc.2026.104388">doi</a> · <a href="https://arxiv.org/abs/2509.17992">arXiv:2509.17992</a></span></div>
-
-    <h3>2 · What a minimal counterexample must look like</h3>
-    <p>Building on the reduction, we study a smallest possible counterexample. Such an automaton is simple, quasi-simple or radical, and its transition monoid, taken modulo reset words (modulo its radical in the radical case), has a distinguished 0-minimal ideal which is a completely 0-simple semigroup. From this structure we get:</p>
-    <ul class="clean interests">
-      <li>for strongly connected simple and quasi-simple automata, whenever the group attached to this ideal fixes a point (in particular when it is trivial), the Černý bound holds with no minimality assumption; this also recovers the aperiodic case;</li>
-      <li>for strongly connected simple automata in which every non-reset word has rank at least three, $\operatorname{rt}(\mathcal{A})\le \frac{n(n-1)^2}{12}$;</li>
-      <li>above the coefficient $1/8$, the cubic problem for all synchronizing automata reduces to a specific class of simple automata.</li>
-    </ul>
-    <div class="result"><span class="src">E. Rodaro, R. Venturi · preprint (2026) · <a href="https://arxiv.org/abs/2612.02285">arXiv:2612.02285</a></span></div>
-
-    <h3>3 · Simplicity in circular automata</h3>
-    <p>Since simple automata are where the difficulty concentrates, it is natural to ask which automata are simple. I study this for circular automata, the class containing $\mathcal{C}_n$. Weakly contracting automata turn out to be simple, so in particular every Černý automaton $\mathcal{C}_n$ is simple: the extremal examples live exactly in the class the reduction points to. The paper also gives an infinite family of automata that are simple but not irreducible, answering a question raised in the hereditariness paper.</p>
-    <div class="result"><span class="src">R. Venturi · Semigroup Forum (2026) · <a href="https://doi.org/10.1007/s00233-026-10664-0">doi</a> · <a href="https://arxiv.org/abs/2511.16611">arXiv:2511.16611</a></span></div>
-
-    <h3>Ongoing</h3>
-    <p>Current work looks at the synchronized algebras of simple and quasi-simple automata, the algebraic objects that control how fast these automata can be reset.</p>
+    <p>The algebraic approach goes back to Steinberg's use of representation theory and to Almeida and Rodaro's study of semisimple automata through Wedderburn–Artin theory; our programme grows out of that line.</p>
   </section>
 
   <section>
@@ -155,6 +175,10 @@
 </div></footer>
 
 <script src="assets/cerny.js"></script>
+<script>
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.2 });
+  document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 7) * 90 + 'ms'; io.observe(el); });
+</script>
 <script>
   const $ = id => document.getElementById(id);
   let player;
