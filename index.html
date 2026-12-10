@@ -8,7 +8,7 @@
 <meta property="og:title" content="Riccardo Venturi">
 <meta property="og:description" content="PhD student in mathematics at NOVA Math, Lisbon. Synchronizing automata, the Černý conjecture, algebraic combinatorics.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=4">
 </head>
 <body>
 <header class="site"><div class="wrap">
@@ -111,7 +111,7 @@
   <span>hand-made, no trackers</span>
 </div></footer>
 
-<script src="assets/cerny.js"></script>
+<script src="assets/cerny.js?v=4"></script>
 <script>
   const hero = new CernyPlayer(document.getElementById('hero-automaton'), { n: 4, mini: true, loop: true, speed: 520 });
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) setTimeout(() => hero.play(), 600);
